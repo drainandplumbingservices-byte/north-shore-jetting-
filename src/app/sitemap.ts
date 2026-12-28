@@ -4,7 +4,7 @@ import { serviceAreas, site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.url;
-  const stamped = "2026-03-22";
+  const stamped = "2026-12-28";
 
   const staticRoutes: MetadataRoute.Sitemap = [
     "",

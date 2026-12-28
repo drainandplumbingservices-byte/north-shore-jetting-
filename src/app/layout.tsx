@@ -23,24 +23,16 @@ const body = IBM_Plex_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `Hydro Jetting Northbrook IL | ${site.name}`,
+    default: `North Shore Hydro Jetting & Sewer Cleaning | DPS`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
-  keywords: [
-    "hydro jetting Northbrook",
-    "hydro jetting near me",
-    "commercial hydro jetting Illinois",
-    "residential drain jetting North Shore",
-    "sewer jetting Glenview",
-    "drain cleaning Northbrook IL",
-  ],
   openGraph: {
     type: "website",
     locale: "en_US",
     url: site.url,
     siteName: `${site.name} | North Shore Jetting`,
-    title: `Hydro Jetting Northbrook IL | ${site.name}`,
+    title: `North Shore Hydro Jetting & Sewer Cleaning | DPS`,
     description: site.description,
     images: [
       {
@@ -53,7 +45,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `Hydro Jetting Northbrook IL | ${site.name}`,
+    title: `North Shore Hydro Jetting & Sewer Cleaning | DPS`,
     description: site.description,
     images: [media.heroJetting.src],
   },
@@ -73,7 +65,7 @@ export const metadata: Metadata = {
   },
   other: {
     "geo.region": "US-IL",
-    "geo.placename": "Northbrook",
+    "geo.placename": site.addressLocality,
     "geo.position": `${site.geo.latitude};${site.geo.longitude}`,
     ICBM: `${site.geo.latitude}, ${site.geo.longitude}`,
   },
