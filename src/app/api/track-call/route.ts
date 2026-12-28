@@ -26,7 +26,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Missing phone" }, { status: 400 });
   }
 
-  await sql(
+  try {
+    await sql(
     `insert into call_clicks
       (page_path, phone_displayed, referrer, user_agent, utm_source, utm_medium, utm_campaign)
      values ($1, $2, $3, $4, $5, $6, $7)`,
@@ -39,7 +40,10 @@ export async function POST(request: Request) {
       body.utmMedium ? String(body.utmMedium).slice(0, 120) : null,
       body.utmCampaign ? String(body.utmCampaign).slice(0, 120) : null,
     ],
-  );
+    );
+  } catch {
+    return NextResponse.json({ error: "Call-click tracking is unavailable." }, { status: 503 });
+  }
 
   return NextResponse.json({ ok: true });
 }
