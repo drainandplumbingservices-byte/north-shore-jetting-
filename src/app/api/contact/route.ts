@@ -11,6 +11,9 @@ export async function POST(request: Request) {
     phone?: string;
     email?: string;
     propertyType?: string;
+    zip?: string;
+    urgency?: string;
+    attribution?: {landingPath?: string; utmSource?: string; utmMedium?: string; utmCampaign?: string};
     message?: string;
     company?: string;
     pagePath?: string;
@@ -31,7 +34,20 @@ export async function POST(request: Request) {
   const email = String(body.email || "").trim().slice(0, 160);
   const propertyType = String(body.propertyType || "").trim().slice(0, 40);
   const message = String(body.message || "").trim().slice(0, 4000);
-  const pagePath = String(body.pagePath || "/").slice(0, 500);
+  const zip = /^\d{5}$/.test(String(body.zip || "")) ? String(body.zip) : "";
+  const urgency = ["planned", "soon", "urgent"].includes(String(body.urgency)) ? String(body.urgency) : "";
+  const tags = new URLSearchParams();
+  for (const [tag, value] of [
+    ["utm_source", body.attribution?.utmSource],
+    ["utm_medium", body.attribution?.utmMedium],
+    ["utm_campaign", body.attribution?.utmCampaign],
+    ["landing", body.attribution?.landingPath],
+  ] as const) {
+    if (typeof value === "string" && value) tags.set(tag, value.slice(0, 120));
+  }
+  const path = String(body.pagePath || "/").split("?")[0].slice(0, 200);
+  const pagePath = (path + (tags.size ? "?" + tags.toString() : "")).slice(0, 500);
+  const leadMessage = [zip && `Service ZIP: ${zip}`, urgency && `Urgency: ${urgency}`, message].filter(Boolean).join("\n");
 
   if (!name || !phone || !message) {
     return NextResponse.json(
@@ -49,7 +65,7 @@ export async function POST(request: Request) {
       phone,
       email || null,
       propertyType || null,
-      message,
+      leadMessage,
       pagePath,
     ],
   );
