@@ -71,7 +71,7 @@ export default function CommercialPage() {
               Commercial hydro jetting that protects uptime
             </h1>
             <p className="mt-5 text-lg leading-relaxed text-[oklch(0.4_0.03_235)]">
-              Grease lines, restroom stacks, and facility mains—cleaned on your
+              Grease lines, restroom stacks, and facility mains, cleaned on your
               schedule so service interruptions stay rare.
             </p>
           </div>
@@ -102,6 +102,15 @@ export default function CommercialPage() {
             <li>After-hours or early-morning service windows</li>
             <li>Coordination with facility managers and GCs</li>
           </ul>
+          <h2 className="font-heading pt-4 text-2xl font-semibold text-[oklch(0.25_0.04_235)]">
+            Plan preventive cleaning around your business
+          </h2>
+          <p>Tell us which fixtures are affected, when the line was last cleaned, whether you have a grease interceptor, and when the kitchen or affected restrooms can be unavailable. We can discuss cleanout location, pipe condition, a suitable cleaning method and a maintenance interval based on actual buildup and prior backup history.</p>
+          <p>For associations and facility managers, identify a site contact who can provide access and approve the work. Request any insurance or documentation requirements when scheduling. For emergency or after-hours service, call for availability and applicable fees before booking.</p>
+          <h2 className="font-heading pt-4 text-2xl font-semibold text-[oklch(0.25_0.04_235)]">
+            When jetting is not enough
+          </h2>
+          <p>Jetting can remove grease and other residue in suitable drain lines. It does not repair collapsed pipe, offsets, leaks, or the entry point where roots grow into a sewer. If a blockage recurs rapidly, a camera inspection may help determine the next step. Grease interceptor pumping and drain jetting are different services; tell us which issue needs attention.</p>
           <div className="relative aspect-[16/10] overflow-hidden rounded-lg">
             <Image
               src={media.camera.src}
