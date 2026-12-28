@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useCallback, type ComponentProps } from "react";
 import { cn } from "@/lib/utils";
+import { captureAttribution } from "@/lib/attribution";
 
 type PhoneLinkProps = ComponentProps<"a"> & {
   display: string;
@@ -22,16 +23,14 @@ export function PhoneLink({
   const pathname = usePathname();
 
   const track = useCallback(() => {
-    const params = new URLSearchParams(
-      typeof window !== "undefined" ? window.location.search : "",
-    );
+    const attribution = captureAttribution();
     const payload = {
       pagePath: pathname || "/",
       phoneDisplayed: display,
       referrer: typeof document !== "undefined" ? document.referrer : "",
-      utmSource: params.get("utm_source"),
-      utmMedium: params.get("utm_medium"),
-      utmCampaign: params.get("utm_campaign"),
+      utmSource: attribution.utmSource,
+      utmMedium: attribution.utmMedium,
+      utmCampaign: attribution.utmCampaign,
       source,
     };
     try {

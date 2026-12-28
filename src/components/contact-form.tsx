@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { captureAttribution } from "@/lib/attribution";
 
 export function ContactForm({ pagePath }: { pagePath?: string }) {
   const [status, setStatus] = useState<
@@ -27,6 +28,9 @@ export function ContactForm({ pagePath }: { pagePath?: string }) {
           phone: data.get("phone"),
           email: data.get("email"),
           propertyType: data.get("propertyType"),
+          zip: data.get("zip"),
+          urgency: data.get("urgency"),
+          attribution: captureAttribution(),
           message: data.get("message"),
           company: data.get("company"),
           pagePath: pagePath || "/",
@@ -100,6 +104,20 @@ export function ContactForm({ pagePath }: { pagePath?: string }) {
             <option value="residential">Residential</option>
             <option value="commercial">Commercial</option>
             <option value="other">Other</option>
+          </select>
+        </div>
+      </div>
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div className="space-y-2">
+          <Label htmlFor="zip">Service ZIP code</Label>
+          <Input id="zip" name="zip" inputMode="numeric" autoComplete="postal-code" pattern="[0-9]{5}" maxLength={5} placeholder="60062" />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="urgency">When do you need service?</Label>
+          <select id="urgency" name="urgency" className="border-input bg-background h-9 w-full rounded-md border px-3 text-sm" defaultValue="planned">
+            <option value="planned">Planning / consultation</option>
+            <option value="soon">Within the next few days</option>
+            <option value="urgent">Active backup / urgent</option>
           </select>
         </div>
       </div>
