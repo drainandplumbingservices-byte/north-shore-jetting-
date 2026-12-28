@@ -13,6 +13,9 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   const phone = getWebsitePhone();
+  const platformHosted = process.env.VERCEL === "1" || process.env.NETLIFY === "true" || Boolean(process.env.CURSOR_APP_ID);
+  const hasNetlifyForms = process.env.NEXT_PUBLIC_LEAD_PROVIDER === "netlify";
+  const canAcceptForm = !platformHosted || Boolean(process.env.DATABASE_URL?.trim()) || hasNetlifyForms;
 
   return (
     <div className="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2">
@@ -80,7 +83,15 @@ export default function ContactPage() {
         </dl>
       </div>
       <div className="relative rounded-xl border border-[oklch(0.88_0.02_230)] bg-white p-6 sm:p-8">
-        <ContactForm pagePath="/contact" />
+        {canAcceptForm ? <ContactForm pagePath="/contact" /> : (
+          <div className="space-y-5">
+            <h2 className="font-heading text-2xl font-semibold">Request service directly with DPS</h2>
+            <p>Our online consultation requests are currently handled through our main Drain &amp; Plumbing Services booking page. You can also call our office for assistance.</p>
+            <a className="inline-flex rounded-lg bg-[oklch(0.35_0.08_230)] px-5 py-3 font-semibold text-white hover:underline" href="https://www.dpsplumber.com/schedule-service?utm_source=northshorejetting&utm_medium=referral&utm_campaign=booking">Request service on the DPS website</a>
+            <p><PhoneLink display={phone.display} tel={phone.tel} source="contact-fallback" className="font-semibold underline">Call {phone.display}</PhoneLink></p>
+            <p className="text-sm">Tell the office you found us through North Shore Jetting.</p>
+          </div>
+        )}
       </div>
     </div>
   );
