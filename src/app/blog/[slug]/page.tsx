@@ -70,6 +70,7 @@ export default async function BlogPostPage({
               </Link>
               {" · "}
               {formatUsDate(post.publishedAt)}
+              {post.updatedAt !== post.publishedAt && ` · Updated ${formatUsDate(post.updatedAt)}`}
             </p>
             <h1 className="mt-4 font-heading text-3xl font-semibold tracking-tight sm:text-5xl">
               {post.title}
@@ -83,6 +84,15 @@ export default async function BlogPostPage({
           {post.body.map((paragraph) => (
             <p key={paragraph.slice(0, 48)}>{paragraph}</p>
           ))}
+          <div className="border-t pt-6">
+            <h2 className="font-heading text-2xl font-semibold">Related service information</h2>
+            <ul className="mt-3 list-disc space-y-2 pl-5">
+              <li><Link href="/services/hydro-jetting" className="underline">Hydro jetting and pricing factors</Link></li>
+              <li><Link href="/services/residential" className="underline">Residential drain and sewer cleaning</Link></li>
+              <li><Link href="/services/commercial" className="underline">Commercial drain cleaning</Link></li>
+              <li><Link href="/contact" className="underline">Request a consultation</Link></li>
+            </ul>
+          </div>
         </div>
       </article>
       <CtaBand phoneDisplay={phone.display} phoneTel={phone.tel} />
