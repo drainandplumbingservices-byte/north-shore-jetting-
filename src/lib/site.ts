@@ -5,7 +5,7 @@ export const site = {
   domain: "northshorejetting.com",
   tagline: "Hydro jetting for homes and businesses on the North Shore",
   description:
-    "Free onsite hydro jetting consultations within 15 miles of Northbrook, IL 60062. Competitive pricing. Licensed, bonded, and insured Drain & Plumbing Services.",
+    "Hydro jetting for homes and businesses near Northbrook and Wheeling, IL. Clear stubborn drain and sewer buildup. Request a free onsite consultation.",
   phoneDisplay: "(847) 409-1362",
   phoneTel: "+18474091362",
   email: "plumbingclaims@gmail.com",
@@ -49,10 +49,10 @@ export const site = {
   },
   /** Override with NEXT_PUBLIC_SITE_URL if needed; defaults to the live domain. */
   get url() {
-    return (
-      process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-      "https://northshorejetting.com"
-    );
+    const configured = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
+    return !configured || configured === "https://northshorejetting.com"
+      ? "https://www.northshorejetting.com"
+      : configured;
   },
 } as const;
 
@@ -106,7 +106,7 @@ export const serviceAreas: ServiceArea[] = [
     localNotes: [
       "Northbrook homes often deal with main-line backups after heavy rain and older laterals with grease or root intrusion.",
       "We jet kitchen lines, bathroom stacks, and sanitary mains for single-family homes and commercial suites along the business corridors.",
-      "Searchers looking for hydro jetting in Northbrook, IL reach this page for clear pricing conversations and same-week openings when available.",
+      "If several fixtures back up together, avoid running more water and call us with the location of your accessible cleanout. We can assess whether jetting or another repair is appropriate.",
     ],
   },
   {
@@ -116,8 +116,8 @@ export const serviceAreas: ServiceArea[] = [
     blurb:
       "Fast-response hydro jetting for Glenview homes, offices, and restaurant drains.",
     localNotes: [
-      "Glenview restaurants and multi-unit buildings benefit from scheduled grease-line jetting before peak service hours.",
-      "Residential calls often start as slow basement floor drains that need a full jet, not another short snake.",
+      "For Glenview restaurants, schedule grease-line work around kitchen operating hours and identify the drains that must remain available.",
+      "If a basement floor drain backs up when a nearby fixture is used, report that pattern; it can help locate a shared obstruction.",
     ],
   },
   {
@@ -127,7 +127,7 @@ export const serviceAreas: ServiceArea[] = [
     blurb:
       "High-pressure jetting for Deerfield residential laterals and commercial main lines.",
     localNotes: [
-      "Deerfield properties with recurring backups after cable cleaning are strong candidates for hydro jetting.",
+      "If backups return after cable cleaning, share prior camera footage or the affected line so we can determine whether hydro jetting makes sense.",
       "We coordinate access for HOAs and facility managers across Lake County service windows.",
     ],
   },
@@ -138,8 +138,8 @@ export const serviceAreas: ServiceArea[] = [
     blurb:
       "Trusted hydro jetting for Highland Park properties with grease, scale, and root issues.",
     localNotes: [
-      "Estate and older Highland Park laterals often need careful pressure selection and cleanout access planning.",
-      "Commercial kitchens along central corridors use us for preventive mainline jetting.",
+      "Older laterals may require assessment of pipe condition and cleanout access before choosing pressure and nozzle selection.",
+      "For a commercial kitchen, tell us about any grease interceptor and service-hour restrictions so we can plan access.",
     ],
   },
   {
@@ -149,7 +149,7 @@ export const serviceAreas: ServiceArea[] = [
     blurb:
       "Local drain specialists serving Northfield homes and light commercial buildings.",
     localNotes: [
-      "Northfield homeowners call when multiple fixtures slow at once—usually a shared lateral issue.",
+      "If multiple fixtures slow at once, note which ones are affected and whether water is rising in the lowest drain. A shared lateral may be involved.",
     ],
   },
   {
@@ -159,7 +159,7 @@ export const serviceAreas: ServiceArea[] = [
     blurb:
       "Careful hydro jetting for Glencoe residences and estate plumbing systems.",
     localNotes: [
-      "Long runs and mature landscaping in Glencoe make cleanout location and camera follow-up especially useful after jetting.",
+      "For long sewer runs near mature landscaping, identify any exterior cleanout and ask about camera inspection if root entry is suspected.",
     ],
   },
   {
@@ -168,7 +168,7 @@ export const serviceAreas: ServiceArea[] = [
     county: "Cook County",
     blurb: "Residential and commercial hydro jetting throughout Winnetka.",
     localNotes: [
-      "Winnetka service calls often combine jetting with camera inspection when roots are suspected.",
+      "If roots are suspected, ask whether a camera inspection would help identify the entry point before choosing a cleaning method.",
     ],
   },
   {
@@ -178,7 +178,7 @@ export const serviceAreas: ServiceArea[] = [
     blurb:
       "Clear stubborn clogs in Wilmette with professional high-pressure jetting.",
     localNotes: [
-      "Wilmette kitchen and laundry lines with soap and grease film respond well to a full hydro jet clean.",
+      "If kitchen and laundry drains share a slow line, let us know whether a prior cable cleaning helped temporarily. Grease and soap residue may be candidates for jetting.",
     ],
   },
   {
@@ -188,8 +188,8 @@ export const serviceAreas: ServiceArea[] = [
     blurb:
       "Home base for Drain & Plumbing Services—commercial kitchen and warehouse drain jetting plus residential mains.",
     localNotes: [
-      "Our Wheeling address at 95 Meyerson Way is the NAP listed with Google Business Profile and dpsplumber.com.",
-      "Wheeling industrial and restaurant accounts use recurring hydro jetting to stay ahead of FOG buildup.",
+      "Our Wheeling team serves nearby properties from 95 Meyerson Way. Tell us whether the affected line is inside the building or accessed from an exterior cleanout.",
+      "For industrial or restaurant drains, ask about a cleaning schedule based on grease accumulation, operating hours, and prior backups.",
     ],
   },
   {
@@ -199,7 +199,7 @@ export const serviceAreas: ServiceArea[] = [
     blurb:
       "Hydro jetting for Buffalo Grove homes, HOAs, and retail centers.",
     localNotes: [
-      "Buffalo Grove retail and HOA properties often need after-hours jetting windows to avoid disrupting tenants.",
+      "For retail and HOA properties, coordinate a point of contact and any access or quiet-hour restrictions before choosing a service window.",
     ],
   },
   {
@@ -209,7 +209,7 @@ export const serviceAreas: ServiceArea[] = [
     blurb:
       "Reliable jetting service for Arlington Heights residential and commercial drains.",
     localNotes: [
-      "Arlington Heights mainline calls frequently follow repeated snaking—jetting restores capacity more thoroughly.",
+      "If a mainline has been snaked repeatedly, share the prior service history. Jetting may remove residue, but damaged pipe or root entry may need additional repair.",
     ],
   },
   {
@@ -219,7 +219,7 @@ export const serviceAreas: ServiceArea[] = [
     blurb:
       "Industrial-strength hydro jetting for Des Plaines properties and facilities.",
     localNotes: [
-      "Des Plaines facility managers schedule preventive jetting on restroom stacks and kitchen laterals.",
+      "Facility managers can arrange preventive cleaning of restroom stacks and kitchen laterals around operating hours.",
     ],
   },
   {
@@ -229,7 +229,7 @@ export const serviceAreas: ServiceArea[] = [
     blurb:
       "Drain cleaning and hydro jetting for Mount Prospect homes and storefronts.",
     localNotes: [
-      "Mount Prospect storefront grease lines and residential sewer laterals are common jetting jobs for our crews.",
+      "For storefront grease lines and residential sewer laterals, tell us which fixtures share the affected drain so we can plan access.",
     ],
   },
   {
@@ -249,7 +249,7 @@ export const serviceAreas: ServiceArea[] = [
     blurb:
       "High-pressure drain jetting for Niles apartments, homes, and businesses.",
     localNotes: [
-      "Niles apartment stacks and restaurant lines are frequent hydro jetting candidates when backups return quickly.",
+      "For apartments and restaurants with repeated backups, identify shared stacks and arrange access with the property manager before service.",
     ],
   },
   {
@@ -259,7 +259,7 @@ export const serviceAreas: ServiceArea[] = [
     blurb:
       "Hydro jetting for Skokie multi-unit buildings, restaurants, and homes.",
     localNotes: [
-      "Skokie commercial kitchens and denser housing stock create recurring FOG and soap-scum loads that jetting clears effectively.",
+      "In a multi-unit property, note whether other units are affected; a shared line may require coordination before cleaning.",
     ],
   },
 ];
@@ -321,7 +321,7 @@ export const faqs = [
   {
     question: "Do you offer free onsite consultations?",
     answer:
-      "Yes. Request a free onsite consultation for properties within about 15 miles of Northbrook ZIP 60062. We offer competitive pricing and we are licensed, bonded, and insured.",
+      "Yes. Request a free onsite consultation for properties within about 15 miles of Northbrook ZIP 60062. Call for urgent or after-hours service; emergency fees may apply after hours and on weekends. We explain the proposed work and price before you approve it.",
   },
   {
     question: "Are you the same company as dpsplumber.com?",
