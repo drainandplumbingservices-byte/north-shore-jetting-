@@ -93,6 +93,11 @@ export default function ResidentialPage() {
             through accessible cleanouts and coordinate access with homeowners.
           </p>
           <h2 className="font-heading pt-4 text-2xl font-semibold text-[oklch(0.25_0.04_235)]">
+            What to do when drains back up
+          </h2>
+          <p>If sewage or wastewater is rising from a floor drain, stop using water in affected fixtures and call for assistance. If the problem keeps returning, tell us which fixtures are slow, whether an outside cleanout is accessible, and any prior rodding or camera findings. Do not add chemical drain cleaners before a technician arrives.</p>
+          <p>Check whether your property has a public sewer connection. For a suspected public-main blockage, your municipality may be able to check the public sewer; private service lines are a separate issue. We assess pipe condition before selecting jetting, rodding or another repair.</p>
+          <h2 className="font-heading pt-4 text-2xl font-semibold text-[oklch(0.25_0.04_235)]">
             Common residential jobs
           </h2>
           <ul className="list-disc space-y-2 pl-5">
