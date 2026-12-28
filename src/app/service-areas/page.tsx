@@ -20,7 +20,7 @@ export default function ServiceAreasPage() {
             Service areas
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-[oklch(0.4_0.03_235)]">
-            Based in Northbrook with coverage across the near North Shore and
+            Based in Wheeling and serving Northbrook and the near North Shore and
             northwest suburbs—roughly a {site.radiusMiles}-mile working radius.
             If your town is adjacent and not listed, call; we often can help.
           </p>

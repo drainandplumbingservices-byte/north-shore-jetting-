@@ -22,7 +22,7 @@ export default function AboutPage() {
               About {site.name}
             </h1>
             <p className="mt-5 text-lg leading-relaxed text-[oklch(0.4_0.03_235)]">
-              A Northbrook-area plumbing contractor focused on hydro jetting for
+              A Wheeling-based plumbing contractor serving Northbrook and surrounding communities, focused on hydro jetting for
               residential and commercial drains—same team behind{" "}
               <a
                 href="https://www.dpsplumber.com"
@@ -48,8 +48,7 @@ export default function AboutPage() {
           </div>
           <div className="space-y-6 text-base leading-relaxed text-[oklch(0.35_0.03_235)]">
             <p>
-              We built {site.domain} around the service people search for when
-              drains fail: hydro jetting that actually cleans the pipe. Our work
+              North Shore Jetting is the specialist drain and sewer cleaning service of Drain & Plumbing Services. Our work
               covers homes, restaurants, offices, and facilities within about{" "}
               {site.radiusMiles} miles of Northbrook.
             </p>
@@ -63,9 +62,7 @@ export default function AboutPage() {
               <a href={`mailto:${site.email}`} className="underline">
                 {site.email}
               </a>{" "}
-              or call the number on this site. Website calls are tracked
-              separately from other marketing channels when a dedicated tracking
-              number is configured.
+              or call the number on this site. Tell us which fixtures are backing up, whether the building is residential or commercial, and where service is needed.
             </p>
             <div className="relative mt-2 h-16 w-48">
               <Image

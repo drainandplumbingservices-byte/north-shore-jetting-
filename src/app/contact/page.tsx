@@ -21,8 +21,7 @@ export default function ContactPage() {
           Request a free onsite consultation
         </h1>
         <p className="mt-5 text-lg text-[oklch(0.4_0.03_235)]">
-          {site.consultationLine} {site.trustLine} For active backups, call
-          first.
+          {site.consultationLine} {site.trustLine} For active backups, call first. After-hours and weekend emergency fees may apply; ask about the price before booking.
         </p>
         <div className="relative mt-8 h-28 w-44">
           <Image
@@ -46,16 +45,7 @@ export default function ContactPage() {
                 className="text-[oklch(0.35_0.08_230)] hover:underline"
               />
             </dd>
-            {phone.isTrackingNumber ? (
-              <p className="mt-1 text-xs text-[oklch(0.5_0.02_235)]">
-                Website tracking number — forwards to the business line.
-              </p>
-            ) : (
-              <p className="mt-1 text-xs text-[oklch(0.5_0.02_235)]">
-                Tip: add a dedicated website tracking number so answered calls
-                from this site are separate from other ads.
-              </p>
-            )}
+
           </div>
           <div>
             <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-[oklch(0.5_0.03_235)]">

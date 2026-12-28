@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { captureAttribution } from "@/lib/attribution";
 import { Menu, Phone, X } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { PhoneLink } from "@/components/phone-link";
@@ -27,6 +28,7 @@ export function SiteHeader({
   phoneTel: string;
 }) {
   const [open, setOpen] = useState(false);
+  useEffect(() => { captureAttribution(); }, []);
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-[oklch(0.16_0.04_235)]/95 text-white backdrop-blur-md">

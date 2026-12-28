@@ -25,7 +25,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const area = getServiceArea(slug);
   if (!area) return {};
-  const title = `Hydro Jetting in ${area.name}, IL`;
+  const title = `Hydro Jetting & Drain Cleaning in ${area.name}, IL`;
   const description = `Professional hydro jetting in ${area.name}, Illinois by ${site.name}. ${area.blurb} Call ${site.phoneDisplay}.`;
   return {
     title,
@@ -100,7 +100,7 @@ export default async function ServiceAreaPage({
           <div className="relative aspect-[16/10] overflow-hidden rounded-lg">
             <Image
               src={media.crewJetting.src}
-              alt={`Hydro jetting service in ${area.name}, Illinois`}
+              alt={media.crewJetting.alt}
               fill
               className="object-cover"
               sizes="(max-width: 768px) 100vw, 768px"
@@ -123,6 +123,11 @@ export default async function ServiceAreaPage({
               <li key={note}>{note}</li>
             ))}
           </ul>
+          <h2 className="font-heading pt-4 text-2xl font-semibold text-[oklch(0.25_0.04_235)]">
+            Request service in {area.name}
+          </h2>
+          <p>To help us plan your visit, provide your ZIP code, the affected fixtures, and prior drain-cleaning or camera findings. If multiple fixtures back up together or wastewater is rising from the lowest drain, stop using the affected fixtures and call us for guidance. We will discuss access, pipe condition, the appropriate cleaning method and pricing before you approve the work.</p>
+          <p><Link href="/contact" className="underline">Request a free onsite consultation</Link> for planned work within the service area. Call for emergency availability; fees may apply after hours or on weekends.</p>
           <h2 className="font-heading pt-4 text-2xl font-semibold text-[oklch(0.25_0.04_235)]">
             Services in {area.name}
           </h2>
