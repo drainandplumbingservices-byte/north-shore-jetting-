@@ -7,6 +7,8 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { captureAttribution } from "@/lib/attribution";
 
+const useNetlifyForms = process.env.NEXT_PUBLIC_LEAD_PROVIDER === "netlify";
+
 export function ContactForm({ pagePath }: { pagePath?: string }) {
   const [status, setStatus] = useState<
     "idle" | "loading" | "success" | "error"
@@ -20,7 +22,30 @@ export function ContactForm({ pagePath }: { pagePath?: string }) {
     const form = e.currentTarget;
     const data = new FormData(form);
     try {
-      const res = await fetch("/api/contact", {
+      const attribution = captureAttribution();
+      const netlifyBody = new URLSearchParams({
+        "form-name": "north-shore-jetting-inquiry",
+        name: String(data.get("name") || ""),
+        phone: String(data.get("phone") || ""),
+        email: String(data.get("email") || ""),
+        propertyType: String(data.get("propertyType") || ""),
+        zip: String(data.get("zip") || ""),
+        urgency: String(data.get("urgency") || ""),
+        message: String(data.get("message") || ""),
+        company: String(data.get("company") || ""),
+        pagePath: pagePath || "/",
+        landingPath: attribution.landingPath,
+        utmSource: attribution.utmSource || "",
+        utmMedium: attribution.utmMedium || "",
+        utmCampaign: attribution.utmCampaign || "",
+      });
+      const res = useNetlifyForms
+        ? await fetch("/lead-form.html", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: netlifyBody.toString(),
+          })
+        : await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -30,7 +55,7 @@ export function ContactForm({ pagePath }: { pagePath?: string }) {
           propertyType: data.get("propertyType"),
           zip: data.get("zip"),
           urgency: data.get("urgency"),
-          attribution: captureAttribution(),
+          attribution,
           message: data.get("message"),
           company: data.get("company"),
           pagePath: pagePath || "/",
@@ -67,6 +92,11 @@ export function ContactForm({ pagePath }: { pagePath?: string }) {
 
   return (
     <form onSubmit={onSubmit} className="space-y-5">
+      <p className="text-sm text-[oklch(0.42_0.03_235)]">
+        For an urgent backup or if you prefer phone service, call{" "}
+        <a href="tel:+18474091362" className="font-semibold underline">(847) 409-1362</a>.
+        You can also <a href="https://www.dpsplumber.com/schedule-service?utm_source=northshorejetting&utm_medium=referral&utm_campaign=booking" className="underline">book through our main DPS website</a>.
+      </p>
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="space-y-2">
           <Label htmlFor="name">Name</Label>
@@ -137,10 +167,12 @@ export function ContactForm({ pagePath }: { pagePath?: string }) {
         <Input id="company" name="company" tabIndex={-1} autoComplete="off" />
       </div>
       {status === "error" ? (
-        <p role="alert" className="text-sm text-red-700">
-          {error}
-        </p>
+        <div role="alert" className="rounded-md bg-red-50 p-3 text-sm text-red-800">
+          <p>{error}</p>
+          <p className="mt-2">Please <a href="tel:+18474091362" className="font-semibold underline">call us</a> or <a href="https://www.dpsplumber.com/schedule-service?utm_source=northshorejetting&utm_medium=referral&utm_campaign=booking" className="underline">request service on the DPS website</a>. Your form entries are still here.</p>
+        </div>
       ) : null}
+      <p className="text-xs text-[oklch(0.42_0.03_235)]">We use the contact details you provide to respond to your service request. Please do not include payment information.</p>
       <Button
         type="submit"
         size="lg"
