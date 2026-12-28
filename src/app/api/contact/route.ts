@@ -56,7 +56,8 @@ export async function POST(request: Request) {
     );
   }
 
-  await sql(
+  try {
+    await sql(
     `insert into contact_leads
       (name, phone, email, property_type, message, page_path)
      values ($1, $2, $3, $4, $5, $6)`,
@@ -68,7 +69,14 @@ export async function POST(request: Request) {
       leadMessage,
       pagePath,
     ],
-  );
+    );
+  } catch {
+    // Never tell a customer an inquiry was received if storage failed.
+    return NextResponse.json(
+      { error: "Your request could not be saved. Please call (847) 409-1362 or use our main plumbing service booking page." },
+      { status: 503 },
+    );
+  }
 
   return NextResponse.json({ ok: true });
 }
