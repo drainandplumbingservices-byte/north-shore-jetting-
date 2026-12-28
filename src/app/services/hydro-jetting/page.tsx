@@ -10,12 +10,12 @@ import { serviceJsonLd } from "@/lib/seo";
 import { getWebsitePhone, site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Hydro Jetting in Northbrook, IL",
+  title: "Sewer & Drain Hydro Jetting Services",
   description:
     "Professional hydro jetting for residential and commercial drains in Northbrook and nearby Illinois communities. Clear grease, scale, and soft roots with high-pressure water. Call (847) 409-1362.",
   alternates: { canonical: "/services/hydro-jetting" },
   openGraph: {
-    title: "Hydro Jetting in Northbrook, IL",
+    title: "Sewer & Drain Hydro Jetting Services",
     description:
       "High-pressure drain cleaning for homes and businesses on the North Shore.",
     images: [{ url: media.crewJetting.src, alt: media.crewJetting.alt }],
@@ -34,7 +34,6 @@ export default function HydroJettingPage() {
             "High-pressure water jetting to clean residential and commercial drain and sewer lines in Northbrook, IL and nearby towns.",
           path: "/services/hydro-jetting",
           serviceType: "Hydro jetting / high-pressure drain cleaning",
-          areaName: "Northbrook",
           imagePath: media.crewJetting.src,
         })}
       />
@@ -60,10 +59,10 @@ export default function HydroJettingPage() {
           />
           <div className="relative mx-auto flex min-h-[42vh] max-w-3xl flex-col justify-end px-4 pb-12 pt-24 sm:px-6">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sky-200/90">
-              Core service
+              How hydro jetting works
             </p>
             <h1 className="mt-3 font-heading text-4xl font-semibold tracking-tight sm:text-5xl">
-              Hydro jetting in Northbrook, Illinois
+              High-pressure sewer and drain hydro jetting
             </h1>
             <p className="mt-5 text-lg leading-relaxed text-sky-50/90">
               High-pressure water cleaning that restores pipe capacity—ideal when
@@ -78,7 +77,8 @@ export default function HydroJettingPage() {
               className="aspect-video w-full"
               controls
               playsInline
-              preload="metadata"
+              preload="none"
+              poster={media.crewJetting.src}
               aria-label={media.jettingExplainer.title}
             >
               <source src={media.jettingExplainer.src} type="video/mp4" />
@@ -111,6 +111,14 @@ export default function HydroJettingPage() {
               sizes="(max-width: 768px) 100vw, 768px"
             />
           </div>
+          <h2 className="font-heading pt-4 text-2xl font-semibold text-[oklch(0.25_0.04_235)]">
+            What to expect from your visit
+          </h2>
+          <p>We assess the affected fixtures and available cleanout, consider the condition and size of the pipe, and discuss the proposed work before beginning. Jetting cleans residue from sound pipes; a collapsed, broken or severely offset line may require a different repair. When roots or recurring backups are suspected, camera inspection can help locate the underlying problem.</p>
+          <h2 className="font-heading pt-4 text-2xl font-semibold text-[oklch(0.25_0.04_235)]">
+            How much does hydro jetting cost?
+          </h2>
+          <p>Pricing depends on the size and length of the line, access to the cleanout, severity of the blockage, and whether a camera inspection or additional work is needed. We offer free onsite consultations in our service area for planned work. Call first for urgent, after-hours or weekend jobs; emergency fees may apply. Ask for the complete price before approving service.</p>
           <h2 className="font-heading pt-4 text-2xl font-semibold text-[oklch(0.25_0.04_235)]">
             Residential and commercial
           </h2>
