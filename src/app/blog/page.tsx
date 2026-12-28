@@ -6,7 +6,7 @@ import { formatUsDate } from "@/lib/dates";
 export const metadata: Metadata = {
   title: "Resources & Guides",
   description:
-    "Hydro jetting guides and drain cleaning tips for Northbrook, Illinois homeowners and commercial property managers. Updated for ongoing SEO.",
+    "Hydro jetting guides and drain cleaning tips for Northbrook, Illinois homeowners and commercial property managers. Learn when jetting is appropriate and how to prepare.",
   alternates: { canonical: "/blog" },
 };
 
@@ -21,9 +21,7 @@ export default function BlogIndexPage() {
         Resources & guides
       </h1>
       <p className="mt-5 max-w-2xl text-lg text-[oklch(0.4_0.03_235)]">
-        Practical articles that answer real search questions—and keep the site
-        fresh for continuous SEO. New posts can be added anytime in the content
-        library.
+        Practical answers about recurring drain backups, professional cleaning methods, preparation and commercial maintenance.
       </p>
       <ul className="mt-12 space-y-10">
         {posts.map((post) => (
