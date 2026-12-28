@@ -3,7 +3,7 @@ import { PGlite } from "@electric-sql/pglite";
 import pg from "pg";
 
 const databaseUrl = process.env.DATABASE_URL?.trim() ?? "";
-const published = (process.env.CURSOR_APP_ID?.trim() ?? "") !== "";
+const published = process.env.VERCEL === "1" || process.env.NETLIFY === "true" || (process.env.CURSOR_APP_ID?.trim() ?? "") !== "";
 const cache = globalThis as unknown as {
   dbPool?: pg.Pool;
   dbLocal?: Promise<PGlite>;
@@ -22,7 +22,7 @@ export async function sql<T = Record<string, unknown>>(
     process.env.NEXT_PHASE === "phase-production-build";
   if (published && !building) {
     throw new Error(
-      "DATABASE_URL is not set: declare the database in cursor-app.json and publish again",
+      "Persistent lead database is not configured.",
     );
   }
   cache.dbLocal ??= startLocal().catch((error: unknown) => {
